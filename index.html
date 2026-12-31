@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>史步为 · PromptBox — 把科研流程做成 Agent 能执行的系统</title>
+  <meta name="description" content="史步为的个人学术主页：全原子分子模拟、THz/DFT 光谱与 Agent 工作流。PromptBox 把 MspA 纳米孔-多肽 MD 的 A–H 八站流程做成可校验、可回退、可批量执行的系统。">
+  <meta property="og:title" content="史步为 · PromptBox">
+  <meta property="og:description" content="把科研流程，做成 Agent 能执行的系统。A–H 八站工作流 / 22 项自动审计 / 8 套肽链-纳米孔体系。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231-1905">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="史步为 · 回到顶部">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">
+          <span class="brand-name">史步为</span>
+          <span class="brand-sub">SHI BUWEI / AI4S</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#promptbox">PromptBox</a>
+        <a href="#research">研究</a>
+        <a href="#papers">论文</a>
+        <a href="#about">关于</a>
+        <a class="nav-cv" href="assets/resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>AI4S / SCIENTIFIC AGENT · MOLECULAR SIMULATION</p>
+          <h1 id="hero-title">把科研流程，<br>做成 <span class="hl">Agent 能执行</span><br>的系统。</h1>
+          <p class="hero-lead">我是史步为，中国科学院大学重庆学院材料与化工硕士在读。做全原子分子模拟（MspA 纳米孔 × 多肽 × THz/DFT），也把重复的科研流程写成可校验、可回退、可批量复用的 <strong>PromptBox</strong>。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#promptbox">查看 PromptBox <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
+          </div>
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>A–C 8/8 systems built &amp; audited · D–H production on cluster</p>
+        </div>
+
+        <div class="hero-visual">
+          <p class="fig-caption"><span>FIG. 01</span> MspA × 20-aa peptide × DPhPC bilayer — 示意图，非实测结构图</p>
+          <div class="hero-figure">
+            <svg class="pore-svg" viewBox="0 0 620 680" role="img" aria-label="MspA 纳米孔、DPhPC 脂双层与 20 残基肽链的示意图">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#0E5B54" stroke-width="1" opacity="0.38"/>
+                </pattern>
+                <linearGradient id="membraneWash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0E5B54" stop-opacity="0.02"/>
+                  <stop offset="0.5" stop-color="#0E5B54" stop-opacity="0.07"/>
+                  <stop offset="1" stop-color="#0E5B54" stop-opacity="0.02"/>
+                </linearGradient>
+                <marker id="fieldArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#C8752C" opacity="0.7"/>
+                </marker>
+                <g id="lipid-up">
+                  <circle cx="0" cy="0" r="7.5" fill="#FBF8F1" stroke="#1A1A1A" stroke-width="1.1"/>
+                  <circle cx="0" cy="0" r="2.4" fill="#0E5B54"/>
+                  <path d="M -3 8 C -8 16 3 23 -3 36" fill="none" stroke="#6B675F" stroke-width="1.1" opacity="0.65"/>
+                  <path d="M 3 8 C 8 16 -3 23 3 36" fill="none" stroke="#6B675F" stroke-width="1.1" opacity="0.65"/>
+                </g>
+                <g id="lipid-down">
+                  <circle cx="0" cy="0" r="7.5" fill="#FBF8F1" stroke="#1A1A1A" stroke-width="1.1"/>
+                  <circle cx="0" cy="0" r="2.4" fill="#0E5B54"/>
+                  <path d="M -3 -8 C -8 -16 3 -23 -3 -36" fill="none" stroke="#6B675F" stroke-width="1.1" opacity="0.65"/>
+                  <path d="M 3 -8 C 8 -16 -3 -23 3 -36" fill="none" stroke="#6B675F" stroke-width="1.1" opacity="0.65"/>
+                </g>
+              </defs>
+
+              <!-- membrane band -->
+              <rect x="18" y="304" width="584" height="86" fill="url(#membraneWash)"/>
+              <line x1="18" y1="304" x2="602" y2="304" stroke="#1A1A1A" stroke-width="0.7" opacity="0.22"/>
+              <line x1="18" y1="390" x2="602" y2="390" stroke="#1A1A1A" stroke-width="0.7" opacity="0.22"/>
+
+              <!-- lipids: upper leaflet -->
+              <use href="#lipid-up" x="44" y="306"/>
+              <use href="#lipid-up" x="74" y="306"/>
+              <use href="#lipid-up" x="104" y="306"/>
+              <use href="#lipid-up" x="134" y="306"/>
+              <use href="#lipid-up" x="164" y="306"/>
+              <use href="#lipid-up" x="456" y="306"/>
+              <use href="#lipid-up" x="486" y="306"/>
+              <use href="#lipid-up" x="516" y="306"/>
+              <use href="#lipid-up" x="546" y="306"/>
+              <use href="#lipid-up" x="576" y="306"/>
+              <!-- lipids: lower leaflet -->
+              <use href="#lipid-down" x="44" y="388"/>
+              <use href="#lipid-down" x="74" y="388"/>
+              <use href="#lipid-down" x="104" y="388"/>
+              <use href="#lipid-down" x="134" y="388"/>
+              <use href="#lipid-down" x="164" y="388"/>
+              <use href="#lipid-down" x="456" y="388"/>
+              <use href="#lipid-down" x="486" y="388"/>
+              <use href="#lipid-down" x="516" y="388"/>
+              <use href="#lipid-down" x="546" y="388"/>
+              <use href="#lipid-down" x="576" y="388"/>
+
+              <!-- field arrows -->
+              <g class="field-lines">
+                <line x1="224" y1="454" x2="224" y2="576" stroke="#C8752C" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" marker-end="url(#fieldArrow)"/>
+                <line x1="310" y1="482" x2="310" y2="608" stroke="#C8752C" stroke-width="1.1" stroke-dasharray="4 6" opacity="0.6" marker-end="url(#fieldArrow)"/>
+                <line x1="398" y1="454" x2="398" y2="576" stroke="#C8752C" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" marker-end="url(#fieldArrow)"/>
+              </g>
+
+              <!-- protein outer + pore -->
+              <path class="protein-fill" d="M 188 294 C 188 234 240 190 310 190 C 380 190 432 234 432 294 L 382 308 L 362 438 C 362 458 350 472 332 472 L 288 472 C 270 472 258 458 258 438 L 238 308 Z" fill="#0E5B54" fill-opacity="0.10"/>
+              <path class="protein-hatch" d="M 188 294 C 188 234 240 190 310 190 C 380 190 432 234 432 294 L 382 308 L 362 438 C 362 458 350 472 332 472 L 288 472 C 270 472 258 458 258 438 L 238 308 Z" fill="url(#hatch)"/>
+              <path class="protein-line" d="M 188 294 C 188 234 240 190 310 190 C 380 190 432 234 432 294 L 382 308 L 362 438 C 362 458 350 472 332 472 L 288 472 C 270 472 258 458 258 438 L 238 308 Z" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+              <!-- channel (through-pore) -->
+              <path class="protein-line" d="M 288 206 C 288 188 296 180 310 180 C 324 180 332 188 332 206 L 348 304 L 340 438 C 338 450 330 458 320 458 L 300 458 C 290 458 282 450 280 438 L 272 304 Z" fill="#F4EFE6" stroke="#1A1A1A" stroke-width="1.25"/>
+              <!-- inner wall hint -->
+              <path d="M 290 214 C 290 200 297 192 310 192 C 323 192 330 200 330 214 L 344 304 L 337 436" fill="none" stroke="#0E5B54" stroke-width="0.8" opacity="0.45"/>
+              <path d="M 272 304 L 280 436" fill="none" stroke="#0E5B54" stroke-width="0.8" opacity="0.35"/>
+
+              <!-- ions -->
+              <g class="ions" font-family="Cascadia Mono, Consolas, monospace" font-size="8" text-anchor="middle">
+                <g class="ion ion-k"><circle cx="296" cy="118" r="5.2" fill="#C8752C"/><text x="296" y="121" fill="#FBF8F1">+</text></g>
+                <g class="ion ion-cl"><circle cx="326" cy="156" r="5.2" fill="#526C9C"/><text x="326" y="159" fill="#FBF8F1">−</text></g>
+                <g class="ion ion-k"><circle cx="300" cy="238" r="5.2" fill="#C8752C"/><text x="300" y="241" fill="#FBF8F1">+</text></g>
+                <g class="ion ion-cl"><circle cx="320" cy="356" r="5.2" fill="#526C9C"/><text x="320" y="359" fill="#FBF8F1">−</text></g>
+                <g class="ion ion-k"><circle cx="298" cy="414" r="5.2" fill="#C8752C"/><text x="298" y="417" fill="#FBF8F1">+</text></g>
+                <g class="ion ion-cl"><circle cx="326" cy="512" r="5.2" fill="#526C9C"/><text x="326" y="515" fill="#FBF8F1">−</text></g>
+                <g class="ion ion-k"><circle cx="278" cy="556" r="5.2" fill="#C8752C"/><text x="278" y="559" fill="#FBF8F1">+</text></g>
+              </g>
+
+              <!-- peptide: 20 residues, DDDD + 16 W -->
+              <g class="peptide">
+                <path d="M 310 66 C 304 150 316 240 308 340 C 304 400 312 440 310 486" fill="none" stroke="#1A1A1A" stroke-width="2.2" opacity="0.85"/>
+                <!-- 20 beads -->
+                <g class="beads" fill="#C8752C" stroke="#1A1A1A" stroke-width="1">
+                  <circle cx="310" cy="64" r="6.4"/><circle cx="309" cy="86" r="6.4"/><circle cx="309" cy="108" r="6.4"/><circle cx="309" cy="130" r="6.4"/>
+                  <circle cx="308" cy="153" r="6.4"/><circle cx="308" cy="176" r="6.4"/><circle cx="307" cy="199" r="6.4"/><circle cx="307" cy="222" r="6.4"/>
+                  <circle cx="308" cy="245" r="6.4"/><circle cx="309" cy="268" r="6.4"/><circle cx="309" cy="291" r="6.4"/><circle cx="309" cy="314" r="6.4"/>
+                  <circle cx="308" cy="337" r="6.4"/><circle cx="307" cy="360" r="6.4"/><circle cx="307" cy="383" r="6.4"/><circle cx="307" cy="406" r="6.4"/>
+                  <circle cx="308" cy="429" r="6.4"/><circle cx="309" cy="452" r="6.4"/><circle cx="309" cy="475" r="6.4"/><circle cx="310" cy="498" r="6.4"/>
+                </g>
+                <!-- side-chain ticks -->
+                <g stroke="#1A1A1A" stroke-width="1" opacity="0.55">
+                  <line x1="316" y1="86" x2="322" y2="82"/><line x1="302" y1="108" x2="296" y2="104"/><line x1="316" y1="130" x2="322" y2="126"/><line x1="302" y1="153" x2="296" y2="149"/>
+                  <line x1="316" y1="176" x2="322" y2="172"/><line x1="301" y1="199" x2="295" y2="195"/><line x1="314" y1="222" x2="320" y2="218"/><line x1="301" y1="245" x2="295" y2="241"/>
+                  <line x1="315" y1="268" x2="321" y2="264"/><line x1="301" y1="291" x2="295" y2="287"/><line x1="316" y1="314" x2="322" y2="310"/><line x1="302" y1="337" x2="296" y2="333"/>
+                  <line x1="315" y1="360" x2="321" y2="356"/><line x1="301" y1="383" x2="295" y2="379"/><line x1="315" y1="406" x2="321" y2="402"/><line x1="302" y1="429" x2="296" y2="425"/>
+                  <line x1="316" y1="452" x2="322" y2="448"/><line x1="303" y1="475" x2="297" y2="471"/><line x1="316" y1="498" x2="322" y2="494"/>
+                </g>
+              </g>
+
+              <!-- labels -->
+              <g class="fig-label" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#5E615E" letter-spacing="0.6">
+                <text x="20" y="270">DPhPC bilayer</text>
+                <path d="M 66 278 L 66 298" stroke="#5E615E" stroke-width="0.7" opacity="0.6"/>
+                <text x="452" y="250">MspA pore</text>
+                <path d="M 448 244 L 430 256" stroke="#5E615E" stroke-width="0.7" opacity="0.6"/>
+                <text x="454" y="112">20-aa peptide</text>
+                <path d="M 450 106 L 322 82" stroke="#5E615E" stroke-width="0.7" opacity="0.6"/>
+                <text x="20" y="170">E · 50 mV ↓</text>
+                <text x="20" y="192">K⁺ / Cl⁻ · 0.5 M</text>
+              </g>
+            </svg>
+            <div class="console hero-console" aria-label="PromptBox 审计输出示例">
+              <div class="console-head">
+                <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console-title">PROMPTBOX / AUDIT LOG</span>
+                <span class="console-tag">D4Q16 · PQ</span>
+              </div>
+              <div class="console-body">
+                <span class="line cmd" style="--i:0"><span class="prompt">$</span> python -m promptgen audit-cg &lt;job&gt; --task tasks/d4q16.json</span>
+                <span class="line" style="--i:1"><span class="ok">[PASS]</span> peptide molecule auto-detected: PQ x1</span>
+                <span class="line" style="--i:2"><span class="ok">[PASS]</span> PQ.itp: 323 atoms, q = -4.000 e</span>
+                <span class="line" style="--i:3"><span class="ok">[PASS]</span> PQ: 20 CA; C-term CA = itp atom #308</span>
+                <span class="line" style="--i:4"><span class="ok">[PASS]</span> MspA mutations: 90/91/93 = ASN in all 8 chains</span>
+                <span class="line" style="--i:5"><span class="ok">[PASS]</span> lipid identity: PHPC 21560 atoms = 140 x 154</span>
+                <span class="line" style="--i:6"><span class="ok">[PASS]</span> K-Cl = 4 == -Q_peptide (4)</span>
+                <span class="line" style="--i:7"><span class="ok">[PASS]</span> anchor: PQ.itp atom #308 -&gt; global index 5732</span>
+                <span class="line result" style="--i:8"><span class="ok">Result: 22 PASS, 0 WARN, 0 FAIL</span></span>
+              </div>
+            </div>
+          </div>
+          <p class="console-note">每条肽的 anchor 都不同。5732 不是写死的：<span>5424 + PX.itp 最后一个 CA</span>。</p>
+        </div>
+      </div>
+
+      <!-- stats strip -->
+      <div class="container">
+        <dl class="stats reveal" aria-label="项目关键数字">
+          <div class="stat"><dt>STAGES</dt><dd><span class="num">8</span><span class="unit">站</span></dd><span class="stat-note">A–H 工作流</span></div>
+          <div class="stat"><dt>AUDIT</dt><dd><span class="num">22</span><span class="unit">项</span></dd><span class="stat-note">自动审计</span></div>
+          <div class="stat"><dt>NEW PEPTIDES</dt><dd><span class="num">7/7</span></dd><span class="stat-note">新肽体系 22/22</span></div>
+          <div class="stat"><dt>ATOMS</dt><dd><span class="num">52</span><span class="unit">万</span></dd><span class="stat-note">8 套合计，约</span></div>
+          <div class="stat"><dt>CODE</dt><dd><span class="num">792</span><span class="unit">行</span></dd><span class="stat-note">纯标准库 · 7 tests</span></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= PROMPTBOX ================= -->
+    <section class="section project" id="promptbox" aria-labelledby="project-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">
+            <p class="eyebrow">01 — SELECTED WORK</p>
+            <p class="project-mark">PROMPTBOX <span>/ promptgen</span></p>
+          </div>
+          <div class="section-copy">
+            <h2 id="project-title">给每条肽链，<br>一个可执行的“包装盒”。</h2>
+            <p class="lead">PromptBox（CLI：promptgen）是一套任务单驱动的 Agent 工作流基础设施。输入只有 <code>name / sequence / ss_code</code>；输出是 A–H 八站的施工 Prompt、门禁清单、Slurm 脚本，以及一份可追溯的 <code>gate_report</code>。</p>
+            <p class="meta-line"><span>Python 3.8+</span><span>纯标准库</span><span>零第三方依赖</span><span>792 LOC</span><span>7/7 tests</span></p>
+          </div>
+        </div>
+
+        <div class="triage reveal">
+          <article class="triage-item">
+            <p class="triage-label">PROBLEM</p>
+            <h3>流程长，手抄必错。</h3>
+            <p>8 套体系、每套约 6.5 万原子；突变、脂型、离子数、anchor 原子号、NoMen 切割，任何一项靠手工复制都会漂。经验散落在文档和记忆里。</p>
+          </article>
+          <article class="triage-item">
+            <p class="triage-label">METHOD</p>
+            <h3>把协议写成状态机。</h3>
+            <p>任务单 + defaults → 生成 A–H 八站 Prompt、门禁与 Slurm；PASS 才放行，失败回退当前站；<code>gate_report</code> 是唯一账本。</p>
+          </article>
+          <article class="triage-item">
+            <p class="triage-label">RESULT</p>
+            <h3>数字长在证据上。</h3>
+            <p>7 套新肽全部 22/22；D4W16 重做版 21/22（anchor 待定）。本页每个数字都由 <code>audit-cg</code> 输出自动生成，不手抄。</p>
+          </article>
+        </div>
+
+        <!-- workflow -->
+        <div class="workflow reveal">
+          <div class="block-head">
+            <div>
+              <p class="fig-label-top">FIG. 02 — A–H PIPELINE</p>
+              <h3>八站，一条状态机。</h3>
+            </div>
+            <p class="block-note">点开每一站，看它产出什么、凭什么放行。</p>
+          </div>
+          <div class="stepper" id="stepper" role="group" aria-label="A–H 工作流阶段"></div>
+          <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
+        </div>
+
+        <!-- atlas + audit -->
+        <div class="atlas-console reveal" aria-labelledby="atlas-title">
+          <div class="console-bar">
+            <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="console-label">FIG. 03 — SYSTEM ATLAS / AUDIT REPLAY</span>
+            <span class="console-tag" id="atlas-console-tag">D4Q16 · PQ</span>
+          </div>
+
+          <div class="atlas-top">
+            <div class="atlas-heading">
+              <div>
+              <p class="eyebrow light">8 SYSTEMS / ONE RECIPE</p>
+              <h3 id="atlas-title">8 条肽链，一张侧链对照表。</h3>
+            </div>
+              <p class="atlas-sub">W 最大、G 最小，单独放在体积极值；其余 6 条按 大/小体积 × 亲水/疏水/两亲 排成 2×3。点选任意一条，侧链结构与下方数字一起切换。</p>
+            </div>
+            <div class="peptide-board" id="peptide-board" role="group" aria-label="选择肽体系"></div>
+          </div>
+
+          <div class="atlas-panel" id="atlas-panel" aria-live="polite">
+            <!-- filled by JS -->
+          </div>
+
+          <div class="audit-wrap">
+            <div class="audit-head">
+              <div>
+                <p class="fig-label-top light">22 CHECKS — FROM REAL FAILURE MODES</p>
+                <h4>22 项自动审计 <span id="audit-count-label"></span></h4>
+              </div>
+              <p class="audit-note">不是勾清单：突变位点、脂型、坐标轴、锚点原子号——每条规则都对应一个真实的构建失败模式。</p>
+            </div>
+            <div class="audit-groups" id="audit-groups"></div>
+          </div>
+        </div>
+
+        <aside class="scope-card reveal" aria-label="当前范围">
+          <p class="scope-label">CURRENT SCOPE · 2026.12</p>
+          <p class="scope-main"><strong>A–C 段：8 套体系完成。</strong>7 套新肽全部 22/22；D4W16 重做版 21/22（anchor 定义待拍板）。D–H 生产段在集群侧执行；D4W16 基线已跑通全流程（含 PSD/VDOS）。</p>
+          <p class="scope-sub">本页不含原始轨迹、坐标与未发表数据；所有数字来自 <code>audit-cg</code> 输出。</p>
+        </aside>
+
+        <div class="principles" aria-label="设计原则">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>任务单即接口</h3>
+            <p>只填 name / sequence / ss_code。范式参数都在 defaults 里，改一处即改全部。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3>门禁即契约</h3>
+            <p>每站先写“凭什么放行”。PASS 才进下一站，失败可回退，不静默跳过。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3>数字不手填</h3>
+            <p>anchor = 5424 + PX.itp 最后一个 CA；NoMen = full − PHPC。由脚本推导、由 gro 交叉验证。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">04</span>
+            <h3>从失败里长出来</h3>
+            <p>24×ASN 突变、DPhPC 154 原子/脂、1:368 CA 轴、每条肽不同的 anchor——审计规则都来自真实坑。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head compact reveal">
+          <div class="section-kicker">
+            <p class="eyebrow">02 — RESEARCH</p>
+            <p class="project-mark">THz / DFT / MD</p>
+          </div>
+          <div class="section-copy">
+            <h2 id="research-title">把分子的行为，读成谱。</h2>
+            <p class="lead">两条研究线：THz/DFT 做晶体的振动解析；全原子 MD 做肽链在纳米孔里的限域传质与电流涨落。共同点——把看不见的动力学，变成可比较的谱。</p>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <div class="research-top">
+              <p class="research-index">01 / THz × DFT</p>
+              <span class="pill">一作论文在撰</span>
+            </div>
+            <h3>α-乳糖一水合物<br>的振动指纹</h3>
+            <p>用超导混频谱与低温 TDS/差频谱测量 α-乳糖一水合物；晶胞 DFT 计算指认特征峰与次级峰，再做可视化解析。关注的是：太赫兹波段里，哪些峰是晶格/分子振动的“身份证”。</p>
+            <div class="research-art" aria-hidden="true">
+              <svg viewBox="0 0 600 200" role="img" aria-label="α-乳糖一水合物 THz 光谱与晶胞 DFT 指认示意图">
+                <defs>
+                  <linearGradient id="thzFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0E5B54" stop-opacity="0.2"/>
+                    <stop offset="1" stop-color="#0E5B54" stop-opacity="0.01"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="#1A1A1A" stroke-width="0.6" opacity="0.12">
+                  <line x1="42" y1="52" x2="580" y2="52"/>
+                  <line x1="42" y1="88" x2="580" y2="88"/>
+                  <line x1="42" y1="124" x2="580" y2="124"/>
+                </g>
+                <g stroke="#1A1A1A" stroke-width="0.8" opacity="0.4">
+                  <line x1="42" y1="160" x2="580" y2="160"/>
+                  <line x1="42" y1="160" x2="42" y2="166"/>
+                  <line x1="150" y1="160" x2="150" y2="166"/>
+                  <line x1="258" y1="160" x2="258" y2="166"/>
+                  <line x1="366" y1="160" x2="366" y2="166"/>
+                  <line x1="474" y1="160" x2="474" y2="166"/>
+                  <line x1="580" y1="160" x2="580" y2="166"/>
+                </g>
+                <rect x="258" y="38" width="60" height="122" fill="#C8752C" opacity="0.07"/>
+                <rect x="396" y="38" width="48" height="122" fill="#C8752C" opacity="0.07"/>
+                <line x1="258" y1="38" x2="258" y2="160" stroke="#C8752C" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.45"/>
+                <line x1="318" y1="38" x2="318" y2="160" stroke="#C8752C" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.45"/>
+                <line x1="396" y1="38" x2="396" y2="160" stroke="#C8752C" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.45"/>
+                <line x1="444" y1="38" x2="444" y2="160" stroke="#C8752C" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.45"/>
+                <path d="M 42 160 L 42 150 C 60 148 72 140 86 138 C 100 136 108 118 120 112 C 132 106 142 128 158 130 C 174 132 186 122 198 120 C 210 118 220 106 232 100 C 244 94 252 94 262 88 C 272 82 280 64 294 60 C 308 56 316 98 330 106 C 344 114 356 110 368 106 C 380 102 392 74 406 68 C 420 62 430 64 442 70 C 454 76 462 112 478 116 C 494 120 508 118 522 128 C 536 138 550 148 580 146 L 580 160 Z" fill="url(#thzFill)"/>
+                <path d="M 42 150 C 60 148 72 140 86 138 C 100 136 108 118 120 112 C 132 106 142 128 158 130 C 174 132 186 122 198 120 C 210 118 220 106 232 100 C 244 94 252 94 262 88 C 272 82 280 64 294 60 C 308 56 316 98 330 106 C 344 114 356 110 368 106 C 380 102 392 74 406 68 C 420 62 430 64 442 70 C 454 76 462 112 478 116 C 494 120 508 118 522 128 C 536 138 550 148 580 146" fill="none" stroke="#0E5B54" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 42 144 C 62 142 76 134 90 132 C 104 130 112 110 124 104 C 136 98 146 122 162 124 C 178 126 190 116 202 114 C 214 112 224 98 236 92 C 248 86 256 86 266 80 C 276 74 284 56 298 52 C 312 48 320 90 334 98 C 348 106 360 102 372 98 C 384 94 396 66 410 60 C 424 54 434 56 446 62 C 458 68 466 104 482 108 C 498 112 512 110 526 120 C 540 130 554 140 580 138" fill="none" stroke="#C8752C" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.9"/>
+                <text x="42" y="27" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1A">α-乳糖一水合物 · 振动指纹</text>
+                <text x="580" y="27" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#5E615E" letter-spacing="0.8">SCHEMATIC · 非实测</text>
+                <text x="288" y="153" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#9A6321">特征峰</text>
+                <text x="420" y="153" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#9A6321">次级峰</text>
+                <g font-family="Cascadia Mono, Consolas, monospace" font-size="9.5" fill="#5E615E">
+                  <line x1="42" y1="183" x2="66" y2="183" stroke="#0E5B54" stroke-width="2"/>
+                  <text x="72" y="187">实验（TDS / 差频）</text>
+                  <line x1="192" y1="183" x2="216" y2="183" stroke="#C8752C" stroke-width="1.5" stroke-dasharray="5 5"/>
+                  <text x="222" y="187">晶胞 DFT 指认</text>
+                  <text x="580" y="187" text-anchor="end">频率 / THz（示意）</text>
+                </g>
+              </svg>
+              <p class="art-caption"><span class="art-hint">← 左右滑动看完整图 →</span>示意图，非实测谱图</p>
+            </div>
+            <ul class="tag-row"><li>超导混频谱</li><li>低温 TDS</li><li>差频谱</li><li>晶胞 DFT</li></ul>
+          </article>
+
+          <article class="research-card reveal">
+            <div class="research-top">
+              <p class="research-index">02 / MspA × PEPTIDE</p>
+              <span class="pill">基线已跑通</span>
+            </div>
+            <h3>20 残基肽链<br>过孔之后，电流怎么说话</h3>
+            <p>以 D4W16 为基线打通“建模 → CHARMM-GUI → 平衡/电场 MD → 稳定窗 → 电流 PSD / VDOS”的全链路；再把流程固化为 PromptBox，推到 8 套不同侧链体积/亲疏水性的肽体系。</p>
+            <div class="research-art" aria-hidden="true">
+              <svg viewBox="0 0 600 200" role="img" aria-label="MspA 纳米孔、DPhPC 脂双层与 20 残基肽链示意图">
+                <defs>
+                  <pattern id="poreHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                    <line x1="0" y1="0" x2="0" y2="7" stroke="#0E5B54" stroke-width="1" opacity="0.28"/>
+                  </pattern>
+                  <linearGradient id="memWash" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0E5B54" stop-opacity="0.02"/>
+                    <stop offset="0.5" stop-color="#0E5B54" stop-opacity="0.08"/>
+                    <stop offset="1" stop-color="#0E5B54" stop-opacity="0.02"/>
+                  </linearGradient>
+                  <marker id="mdArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#C8752C" opacity="0.75"/>
+                  </marker>
+                  <g id="lipUp">
+                    <circle cx="0" cy="0" r="6" fill="#FBF8F1" stroke="#1A1A1A" stroke-width="1"/>
+                    <circle cx="0" cy="0" r="2" fill="#0E5B54"/>
+                    <path d="M -3 6 C -7 14 3 18 -3 26" fill="none" stroke="#6B675F" stroke-width="1" opacity="0.6"/>
+                    <path d="M 3 6 C 7 14 -3 18 3 26" fill="none" stroke="#6B675F" stroke-width="1" opacity="0.6"/>
+                  </g>
+                  <g id="lipDown">
+                    <circle cx="0" cy="0" r="6" fill="#FBF8F1" stroke="#1A1A1A" stroke-width="1"/>
+                    <circle cx="0" cy="0" r="2" fill="#0E5B54"/>
+                    <path d="M -3 -6 C -7 -14 3 -18 -3 -26" fill="none" stroke="#6B675F" stroke-width="1" opacity="0.6"/>
+                    <path d="M 3 -6 C 7 -14 -3 -18 3 -26" fill="none" stroke="#6B675F" stroke-width="1" opacity="0.6"/>
+                  </g>
+                </defs>
+                <rect x="22" y="98" width="556" height="56" fill="url(#memWash)"/>
+                <line x1="22" y1="98" x2="578" y2="98" stroke="#1A1A1A" stroke-width="0.6" opacity="0.18"/>
+                <line x1="22" y1="154" x2="578" y2="154" stroke="#1A1A1A" stroke-width="0.6" opacity="0.18"/>
+                <use href="#lipUp" x="44" y="100"/><use href="#lipUp" x="74" y="100"/><use href="#lipUp" x="104" y="100"/><use href="#lipUp" x="134" y="100"/><use href="#lipUp" x="164" y="100"/><use href="#lipUp" x="194" y="100"/>
+                <use href="#lipUp" x="406" y="100"/><use href="#lipUp" x="436" y="100"/><use href="#lipUp" x="466" y="100"/><use href="#lipUp" x="496" y="100"/><use href="#lipUp" x="526" y="100"/><use href="#lipUp" x="556" y="100"/>
+                <use href="#lipDown" x="44" y="152"/><use href="#lipDown" x="74" y="152"/><use href="#lipDown" x="104" y="152"/><use href="#lipDown" x="134" y="152"/><use href="#lipDown" x="164" y="152"/><use href="#lipDown" x="194" y="152"/>
+                <use href="#lipDown" x="406" y="152"/><use href="#lipDown" x="436" y="152"/><use href="#lipDown" x="466" y="152"/><use href="#lipDown" x="496" y="152"/><use href="#lipDown" x="526" y="152"/><use href="#lipDown" x="556" y="152"/>
+                <g stroke="#C8752C" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" marker-end="url(#mdArrow)">
+                  <line x1="212" y1="160" x2="212" y2="192"/>
+                  <line x1="388" y1="160" x2="388" y2="192"/>
+                </g>
+                <path d="M 204 100 C 204 68 240 46 300 46 C 360 46 396 68 396 100 L 356 108 L 340 170 C 340 182 330 188 318 188 L 282 188 C 270 188 260 182 260 170 L 244 108 Z" fill="#0E5B54" fill-opacity="0.1"/>
+                <path d="M 204 100 C 204 68 240 46 300 46 C 360 46 396 68 396 100 L 356 108 L 340 170 C 340 182 330 188 318 188 L 282 188 C 270 188 260 182 260 170 L 244 108 Z" fill="url(#poreHatch)"/>
+                <path d="M 204 100 C 204 68 240 46 300 46 C 360 46 396 68 396 100 L 356 108 L 340 170 C 340 182 330 188 318 188 L 282 188 C 270 188 260 182 260 170 L 244 108 Z" fill="none" stroke="#1A1A1A" stroke-width="1.4"/>
+                <path d="M 286 58 C 286 48 292 44 300 44 C 308 44 314 48 314 58 L 324 108 L 316 176 L 284 176 L 276 108 Z" fill="#FBF8F1" stroke="#1A1A1A" stroke-width="1.15"/>
+                <g font-family="Cascadia Mono, Consolas, monospace" font-size="7.5" text-anchor="middle">
+                  <g><circle cx="296" cy="34" r="4" fill="#C8752C"/><text x="296" y="36.5" fill="#FBF8F1">+</text></g>
+                  <g><circle cx="308" cy="70" r="4" fill="#526C9C"/><text x="308" y="72.5" fill="#FBF8F1">−</text></g>
+                  <g><circle cx="294" cy="116" r="4" fill="#C8752C"/><text x="294" y="118.5" fill="#FBF8F1">+</text></g>
+                  <g><circle cx="307" cy="140" r="4" fill="#526C9C"/><text x="307" y="142.5" fill="#FBF8F1">−</text></g>
+                  <g><circle cx="296" cy="164" r="4" fill="#C8752C"/><text x="296" y="166.5" fill="#FBF8F1">+</text></g>
+                </g>
+                <g>
+                  <path d="M 300 18 C 296 56 304 92 298 126 C 294 150 302 176 300 194" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.75"/>
+                  <g fill="#C8752C" stroke="#1A1A1A" stroke-width="0.7">
+                    <circle cx="300" cy="18" r="3.5"/><circle cx="299" cy="27" r="3.5"/><circle cx="299" cy="36" r="3.5"/><circle cx="299" cy="45" r="3.5"/>
+                    <circle cx="298" cy="54" r="3.5"/><circle cx="298" cy="63" r="3.5"/><circle cx="298" cy="72" r="3.5"/><circle cx="298" cy="81" r="3.5"/>
+                    <circle cx="299" cy="90" r="3.5"/><circle cx="300" cy="99" r="3.5"/><circle cx="300" cy="108" r="3.5"/><circle cx="300" cy="117" r="3.5"/>
+                    <circle cx="299" cy="126" r="3.5"/><circle cx="299" cy="135" r="3.5"/><circle cx="298" cy="144" r="3.5"/><circle cx="298" cy="153" r="3.5"/>
+                    <circle cx="299" cy="162" r="3.5"/><circle cx="300" cy="171" r="3.5"/><circle cx="300" cy="180" r="3.5"/><circle cx="300" cy="189" r="3.5"/>
+                  </g>
+                </g>
+                <g font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#5E615E">
+                  <text x="24" y="24" font-size="9.5" letter-spacing="0.8">SCHEMATIC · 非实测</text>
+                  <text x="410" y="34">20-aa peptide</text>
+                  <path d="M 406 30 L 312 22" fill="none" stroke="#5E615E" stroke-width="0.6" opacity="0.6"/>
+                  <text x="414" y="78">MspA pore</text>
+                  <path d="M 410 76 L 392 82" fill="none" stroke="#5E615E" stroke-width="0.6" opacity="0.6"/>
+                  <text x="24" y="88">DPhPC bilayer</text>
+                  <path d="M 80 92 L 74 100" fill="none" stroke="#5E615E" stroke-width="0.6" opacity="0.6"/>
+                  <text x="228" y="194">E</text>
+                  <text x="410" y="178">K⁺ / Cl⁻ · 0.5 M</text>
+                </g>
+              </svg>
+              <p class="art-caption"><span class="art-hint">← 左右滑动看完整图 →</span>示意图，非实测结构图</p>
+            </div>
+            <ul class="tag-row"><li>GROMACS</li><li>CHARMM-GUI</li><li>PSD 分解</li><li>VACF → VDOS</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="section papers" id="papers" aria-labelledby="papers-title">
+      <div class="container">
+        <div class="section-head compact reveal">
+          <div class="section-kicker">
+            <p class="eyebrow">03 — PUBLICATIONS</p>
+            <p class="project-mark">PAPER / DATA</p>
+          </div>
+          <div class="section-copy">
+            <h2 id="papers-title">论文与在撰工作</h2>
+            <p class="lead">一作工作在写；另外参与了一项 Analytical Chemistry 的封面数据工作。</p>
+          </div>
+        </div>
+        <div class="pub-list reveal">
+          <article class="pub">
+            <div class="pub-year">2026</div>
+            <div class="pub-main">
+              <h3>THz 光谱与 DFT 振动解析</h3>
+              <p>一作论文 · 撰写中 · α-乳糖一水合物的特征峰/次级峰指认与可视化</p>
+            </div>
+            <div class="pub-side"><span class="pill">IN PREP</span></div>
+          </article>
+          <article class="pub">
+            <div class="pub-year">2025</div>
+            <div class="pub-main">
+              <h3>Analytical Chemistry</h3>
+              <p>第四作者；相关数据用于封面图。中科院一区 Top。</p>
+              <p class="pub-doi"><a href="https://doi.org/10.1021/acs.analchem.5c03282" target="_blank" rel="noopener">DOI: 10.1021/acs.analchem.5c03282 <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="pub-side"><span class="pill">ACS · 2025</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head compact reveal">
+          <div class="section-kicker">
+            <p class="eyebrow">04 — ABOUT</p>
+            <p class="project-mark">SHI BUWEI</p>
+          </div>
+          <div class="section-copy">
+            <h2 id="about-title">你好，我是史步为。</h2>
+            <p class="lead">在分子模拟与 Agent 工程之间，做一点“让科研可复现”的事情。</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="about-photo reveal">
+            <img src="assets/img/portrait.jpg" alt="史步为的证件照" width="217" height="290">
+            <figcaption><span>史步为</span><span>SHI BUWEI</span></figcaption>
+          </figure>
+          <div class="about-copy reveal">
+            <p class="about-big">我相信科研效率的下一步，不是更长的脚本，而是<strong>可执行的协议</strong>：能被 Agent 读取，能被门禁验证，能被别人复现。</p>
+            <p>在中国科学院大学重庆学院读材料与化工硕士（2028 预计毕业），研究方向是<b>全原子分子模拟</b>与 <b>THz / DFT 光谱</b>。过去一段时间，我在 D4W16 体系上把“多肽-纳米孔”的 MD 全流程跑通，然后把踩过的坑写成 PromptBox 的 22 项审计。</p>
+            <p>工作之外，我在 UC Davis 做过线上有机化学助教，也在 HRBP 实习里用 Web 插件 + Python 搭过简历筛选/收集工作流。喜欢把重复的事做成系统。</p>
+            <div class="about-tags">
+              <span>GROMACS</span><span>CHARMM-GUI</span><span>VMD / Tcl</span><span>DFT</span><span>Python</span><span>Playwright / MCP</span><span>Slurm</span>
+            </div>
+          </div>
+          <div class="about-facts reveal">
+            <div class="fact-block">
+              <h3>现在 / NOW</h3>
+              <ul>
+                <li><span class="fact-k">学位</span><span>中国科学院大学重庆学院 · 材料与化工 硕士在读</span></li>
+                <li><span class="fact-k">方向</span><span>全原子 MD · THz/DFT · 科研 Agent</span></li>
+                <li><span class="fact-k">求职</span><span>AI4S / 科学智能体 实习</span></li>
+              </ul>
+            </div>
+            <div class="fact-block">
+              <h3>时间线 / TIMELINE</h3>
+              <ul class="timeline">
+                <li><span class="t-year">2025.09 –</span><span>中国科学院大学重庆学院 · 硕士在读</span></li>
+                <li><span class="t-year">2025.12 –</span><span>UC Davis · 线上有机化学助教（至今）</span></li>
+                <li><span class="t-year">2026.06</span><span>易点淘 · HRBP 兼职实习</span></li>
+                <li><span class="t-year">2024.09 – 2025.06</span><span>大连理工盘锦产业技术研究院 · 科研助理（毕设）</span></li>
+                <li><span class="t-year">2021.09 – 2025.06</span><span>大连理工大学 · 化学工程与工业生物工程 学士</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow light"><span class="eyebrow-dot amber" aria-hidden="true"></span>CONTACT</p>
+          <h2>把下一个重复流程，<br>做成可执行的系统。</h2>
+        </div>
+        <div class="footer-actions">
+          <a class="btn btn-light" href="mailto:spone1@163.com">spone1@163.com <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light" href="assets/resume.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
+          <a class="btn btn-outline-light" id="footer-github" href="#" target="_blank" rel="noopener" hidden>GitHub 源码 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 史步为 · SHI BUWEI</span>
+        <span>数据来自 <code>audit-cg</code> 输出 · 2026-12-31 · 无未发表原始数据</span>
+        <span class="footer-links"><a href="selftest.html">自检 / SELF-TEST</a><a href="#top">回到顶部 ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js?v=20261231-1905"></script>
+  <script src="assets/js/data.js?v=20261231-1905"></script>
+  <script src="assets/js/sidechains.js?v=20261231-1905"></script>
+  <script src="assets/js/main.js?v=20261231-1905"></script>
+</body>
+</html>

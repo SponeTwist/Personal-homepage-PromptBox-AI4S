@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>自检 · 史步为 PromptBox</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231-1905">
+  <link rel="stylesheet" href="assets/css/selftest.css?v=20261231-1905">
+</head>
+<body class="selftest-page">
+  <header class="st-top">
+    <a class="brand" href="index.html" aria-label="史步为 · 返回主页">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-text"><span class="brand-name">史步为</span><span class="brand-sub">SHI BUWEI / AI4S</span></span>
+    </a>
+    <a class="btn btn-ghost st-back" href="index.html">← 返回主页</a>
+  </header>
+
+  <main class="st-main">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>SELF-TEST / 自检</p>
+    <h1 id="st-heading">这张页面，<br>在手机和 PC 上都站得住吗？</h1>
+    <p class="st-lead">本页会自动加载 390 / 768 / 1440 三个视口的真实页面，检查排版、侧链矩阵、交互与资源；手机和 PC 上打开本页，都会得到针对当前设备的体检报告。</p>
+
+    <section class="st-summary" aria-live="polite">
+      <div class="st-score">
+        <div class="st-score-main"><span id="st-pass">–</span><small>PASS</small></div>
+        <div class="st-score-side"><span id="st-warn">–</span> WARN · <span id="st-fail">–</span> FAIL</div>
+        <p class="st-status" id="st-status">正在加载三个视口并检测…</p>
+      </div>
+      <dl class="st-device" id="st-device"></dl>
+      <div class="st-actions">
+        <button type="button" class="btn btn-primary" id="st-rerun">重新检测</button>
+        <button type="button" class="btn btn-ghost" id="st-copy">复制报告</button>
+      </div>
+    </section>
+
+    <section class="st-section">
+      <div class="st-section-head">
+        <h2>检测结果</h2>
+        <p>每项都来自真实 DOM 与真实交互；任何 FAIL 都会直接暴露在页面上。</p>
+      </div>
+      <div id="st-checks" class="st-checks"></div>
+    </section>
+
+    <section class="st-section">
+      <div class="st-section-head">
+        <h2>响应式实测 <span>390 / 768 / 1440</span></h2>
+        <p>下面三块是真正的 iframe，而不是截图：390 手机、768 平板、1440 桌面。它们的宽度不随你当前屏幕改变。</p>
+      </div>
+      <div class="st-frames" id="st-frames"></div>
+    </section>
+
+    <section class="st-section st-report-wrap">
+      <details>
+        <summary>查看文本报告（可复制给维护者）</summary>
+        <pre id="st-report">尚未生成</pre>
+      </details>
+      <p class="st-footnote">自检页本身是静态的：不收集数据、不发请求、不写 Cookie。检测只在你的浏览器里进行。</p>
+    </section>
+  </main>
+
+  <footer class="st-footer">
+    <div class="st-footer-in">
+      <span>史步为 · PromptBox / promptgen</span>
+      <span><a href="index.html">主页</a> · <a href="assets/resume.pdf">公开版简历 PDF</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js?v=20261231-1905"></script>
+  <script src="assets/js/data.js?v=20261231-1905"></script>
+  <script src="assets/js/sidechains.js?v=20261231-1905"></script>
+  <script src="assets/js/selftest.js?v=20261231-1905"></script>
+</body>
+</html>
