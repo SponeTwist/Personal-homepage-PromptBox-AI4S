@@ -10,7 +10,7 @@ selftest.html          在线自检页（真实 iframe 390 / 768 / 1440 + 8 体�
 assets/
   css/style.css        Paper & Console 视觉
   css/selftest.css     自检页专用样式
-  js/config.js         GitHub 链接配置（发布后填）
+  js/config.js         GitHub 链接配置（已填：SponeTwist/promptbox）
   js/data.js           由 audit-cg 输出自动生成的数据
   js/sidechains.js     8 种侧链的结构 SVG + 体积/重原子/亲疏水描述
   js/i18n.js           中 / EN 双语层（静态文本 + 动态内容词典、切换按钮、localStorage）
@@ -40,7 +40,7 @@ assets/
 2. 把 `D:\DSH\web` 里的内容（`index.html`、`selftest.html`、`README.md`、`assets` 文件夹）**整体拖进**上传框，保持 `assets/...` 路径；只拖文件而不带文件夹会导致 `assets` 缺失、页面只剩裸文字。
 3. Commit 后等 1–3 分钟，Ctrl+F5。
 
-发布后把 `assets/js/config.js` 里的 `github` 填成 PromptBox 代码仓库地址，页脚就会出现 GitHub 链接；简历里的主页/GitHub 链接与二维码可在下一步补上。
+`assets/js/config.js` 的 `github` 已指向 <https://github.com/SponeTwist/promptbox>：页脚显示「GitHub 源码 ↗」，英文模式下自动切换为「GitHub source ↗」。两版简历页眉含主页 + GitHub 链接，右下角为指向主页的二维码。
 
 部署后自检页在 `.../selftest.html`（随站点一起上传，但首页页脚**不再提供入口**；直接访问 URL 使用）。跨设备查看的三种方式（同 Wi-Fi 局域网 / GitHub Pages / 单文件离线 HTML）见交付说明中的「跨设备查看与自检指南」。
 

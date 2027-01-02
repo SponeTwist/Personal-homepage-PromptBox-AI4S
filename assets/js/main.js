@@ -397,15 +397,17 @@
   // footer github link (only if configured)
   var cfg = window.SITE_CONFIG || {};
   var gh = $("#footer-github");
-  if (gh) {
+  function renderGithubLink() {
+    if (!gh) return;
     if (cfg.github) {
       gh.href = cfg.github;
       gh.hidden = false;
-      if (cfg.githubLabel) gh.innerHTML = esc(cfg.githubLabel) + ' <span aria-hidden="true">↗</span>';
+      if (cfg.githubLabel) gh.innerHTML = esc(pick("GitHub 源码", "GitHub source")) + ' <span aria-hidden="true">↗</span>';
     } else {
       gh.hidden = true;
     }
   }
+  renderGithubLink();
 
   // re-render the dynamic sections when the language switches
   if (window.PBI18N && window.PBI18N.onChange) {
@@ -414,6 +416,7 @@
       renderStepper();
       selectSystem(currentSystem);
       renderStage(currentStage);
+      renderGithubLink();
     });
   }
 

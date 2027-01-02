@@ -1,7 +1,7 @@
-// Site-wide config. Fill in `github` after the public repo is created.
-// Example: github: "https://github.com/yourname/promptbox"
+// Site-wide config.
+// `github` drives the footer "GitHub source" link (hidden when empty).
 window.SITE_CONFIG = {
   email: "spone1@163.com",
-  github: "",
+  github: "https://github.com/SponeTwist/promptbox",
   githubLabel: "GitHub 源码"
 };
